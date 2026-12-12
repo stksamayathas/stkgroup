@@ -19,7 +19,7 @@ Before going live
 1. Back up the current site first.
 
 2. Contact form (contact.html): the form currently has action="#".
-   Point it to a handler that emails info@stkgroup.lk, for example a
+   Point it to a handler that emails sysadmin@stkgroup.biz, for example a
    small contact.php on the server or a Formspree endpoint. The fields
    are named: name, email, subject, message.
 
