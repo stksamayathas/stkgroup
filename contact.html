@@ -55,9 +55,14 @@ img{max-width:100%}
 <div style="border-top: 1px solid #3A2E27; padding-top: 18px"><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.28em; color: #8A7560">EMAIL</p><p style="margin: 0; font-size: 18px"><a href="mailto:sysadmin@stkgroup.biz" style="text-decoration: none">sysadmin@stkgroup.biz</a></p></div>
 <div style="border-top: 1px solid #3A2E27; padding-top: 18px"><p style="margin: 0 0 8px; font-size: 11px; letter-spacing: 0.28em; color: #8A7560">OFFICE HOURS</p><p style="margin: 0; font-size: 18px; line-height: 1.6">Monday – Friday, 9.00 am – 5.00 pm<br>Saturday, 9.00 am – 2.00 pm</p></div>
 </div>
-<!-- CONTACT FORM: set action to your form handler (e.g. contact.php or a Formspree URL) -->
-<form action="#" method="post" style="flex: 1 1 520px; min-width: 0; background: #E9E2D6; padding: 40px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+<!-- CONTACT FORM: sent by FormSubmit (formsubmit.co) to sysadmin@stkgroup.biz -->
+<form id="contactForm" action="https://formsubmit.co/sysadmin@stkgroup.biz" method="post" style="flex: 1 1 520px; min-width: 0; background: #E9E2D6; padding: 40px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
 <h2 style="margin: 0 0 6px; font-size: 26px; font-weight: 300; letter-spacing: 0.1em">SEND US A <span style="font-weight: 300">MESSAGE.</span></h2>
+<input type="hidden" name="_subject" value="New enquiry from stkgroup.lk">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://stkgroup.lk/contact.html?sent=1#contactForm">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 12px; letter-spacing: 0.16em">YOUR NAME</label><input id="c-name" name="name" type="text" required style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #C8B69E; background: #F4F0E8"></div>
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-email" style="font-size: 12px; letter-spacing: 0.16em">YOUR EMAIL</label><input id="c-email" name="email" type="email" required style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #C8B69E; background: #F4F0E8"></div>
@@ -66,7 +71,32 @@ img{max-width:100%}
 <select id="c-subject" name="subject" style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #C8B69E; background: #F4F0E8; color: #3A2E27"><option>Urban Heights enquiry</option><option>Verdant Heights enquiry</option><option>Consultancy / construction</option><option>Other</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg" style="font-size: 12px; letter-spacing: 0.16em">MESSAGE</label><textarea id="c-msg" name="message" required rows="6" style="font-family: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #C8B69E; background: #F4F0E8; resize: vertical"></textarea></div>
 <button type="submit" style="align-self: flex-start; font-family: inherit; font-size: 13px; letter-spacing: 0.2em; padding: 16px 32px; background: #3A2E27; color: #F4F0E8; border: 0; cursor: pointer">SEND MESSAGE</button>
+<p id="formStatus" role="status" aria-live="polite" style="margin: 0; font-size: 15px; line-height: 1.6"></p>
 </form>
+<script>
+(function(){
+  var f=document.getElementById('contactForm'), st=document.getElementById('formStatus'), b=f.querySelector('button[type=submit]');
+  function show(msg,ok){st.textContent=msg;st.style.color=ok?'#4E6B4A':'#9A3B2E';}
+  if(location.search.indexOf('sent=1')>-1) show('Thank you. Your message has been sent, and we will get back to you soon.',true);
+  f.addEventListener('submit',function(e){
+    if(!window.fetch||!window.FormData) return;
+    e.preventDefault();
+    if(f._honey.value) return;
+    b.disabled=true; b.textContent='SENDING...'; show('',true);
+    var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
+    data._replyto=data.email;
+    fetch('https://formsubmit.co/ajax/sysadmin@stkgroup.biz',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j && (j.success===true||j.success==='true')){ f.reset(); show('Thank you. Your message has been sent, and we will get back to you soon.',true); }
+      else if(j && /activat/i.test(j.message||'')) { show('This form is being switched on. Please try again shortly, or email sysadmin@stkgroup.biz.',false); }
+      else { show('Sorry, the message could not be sent. Please email sysadmin@stkgroup.biz or call 077 756 3630.',false); }
+    })
+    .catch(function(){ show('Sorry, the message could not be sent. Please email sysadmin@stkgroup.biz or call 077 756 3630.',false); })
+    .then(function(){ b.disabled=false; b.textContent='SEND MESSAGE'; });
+  });
+})();
+</script>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 0 32px 88px">

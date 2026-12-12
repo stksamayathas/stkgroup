@@ -18,10 +18,11 @@ Before going live
 -----------------
 1. Back up the current site first.
 
-2. Contact form (contact.html): the form currently has action="#".
-   Point it to a handler that emails sysadmin@stkgroup.biz, for example a
-   small contact.php on the server or a Formspree endpoint. The fields
-   are named: name, email, subject, message.
+2. Contact form (contact.html): sent through FormSubmit (formsubmit.co)
+   to sysadmin@stkgroup.biz. The first message ever sent triggers an
+   activation email to that address; click the link in it once, and
+   messages are delivered from then on. Fields: name, email, subject,
+   message.
 
 3. Redirect the old page addresses to the new pages (301 redirects):
      index.php          -> index.html
